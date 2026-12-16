@@ -1,0 +1,35 @@
+import unittest
+from solution import longest_valid_parentheses
+
+
+class TestLongestValidParentheses(unittest.TestCase):
+    def test_form_examples(self):
+        self.assertEqual(longest_valid_parentheses("(()"), 2)
+        self.assertEqual(longest_valid_parentheses(")()())"), 4)
+        self.assertEqual(longest_valid_parentheses(""), 0)
+
+    def test_edge_cases(self):
+        # Single characters
+        self.assertEqual(longest_valid_parentheses("("), 0)
+        self.assertEqual(longest_valid_parentheses(")"), 0)
+        # All unmatched
+        self.assertEqual(longest_valid_parentheses("((("), 0)
+        self.assertEqual(longest_valid_parentheses(")))"), 0)
+        self.assertEqual(longest_valid_parentheses("))(("), 0)
+        # Nested & adjacent combinations
+        self.assertEqual(longest_valid_parentheses("((()))"), 6)
+        self.assertEqual(longest_valid_parentheses("()(()"), 2)
+        self.assertEqual(longest_valid_parentheses("(()())"), 6)
+        self.assertEqual(longest_valid_parentheses(")()(((())))("), 10)
+
+    def test_max_constraint(self):
+        # Constraint: 0 <= s.length <= 3 * 10^4 (30,000)
+        large_valid = "()" * 15000
+        self.assertEqual(longest_valid_parentheses(large_valid), 30000)
+
+        large_nested = "(" * 15000 + ")" * 15000
+        self.assertEqual(longest_valid_parentheses(large_nested), 30000)
+
+
+if __name__ == "__main__":
+    unittest.main()
